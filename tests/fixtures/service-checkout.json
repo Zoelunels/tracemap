@@ -1,0 +1,68 @@
+{
+  "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+  "name": "checkout-bff",
+  "description": "Backend for the checkout flow",
+  "teamId": "06e4d5e7-be33-4977-a3f3-7bbbc115c712",
+  "teamName": "storefront",
+  "createdAt": "2027-03-15T10:00:00.000Z",
+  "canWrite": true,
+  "apis": [
+    {
+      "id": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+      "name": "checkout-api",
+      "description": null,
+      "gatePolicy": "any_breaking",
+      "latest": "1.0.0"
+    }
+  ],
+  "consumes": [
+    {
+      "id": "b33f5c94-e663-4c64-b324-a50492f2a008",
+      "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+      "apiName": "inventory-api",
+      "providerServiceId": "cbb529eb-89e1-4ef2-92a2-8d6f7da8908f",
+      "providerServiceName": "inventory",
+      "operationKey": "POST /reservations",
+      "source": "manual"
+    },
+    {
+      "id": "1ab2c4e3-51ab-4d4c-b72c-820d65872e56",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "providerServiceId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+      "providerServiceName": "orders",
+      "operationKey": "GET /orders/{}",
+      "source": "manual"
+    },
+    {
+      "id": "30130e4a-96d5-451b-93e8-46dfc21ee0cc",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "providerServiceId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+      "providerServiceName": "orders",
+      "operationKey": "POST /orders",
+      "source": "manual"
+    },
+    {
+      "id": "43cd9f19-dbb5-4250-8dcc-e46da1a2d340",
+      "apiId": "1686d710-026b-432c-935a-3d279f654042",
+      "apiName": "payments-api",
+      "providerServiceId": "3812ee61-ea89-4835-b908-0bf55de68b44",
+      "providerServiceName": "payments",
+      "operationKey": null,
+      "source": "manual"
+    }
+  ],
+  "consumedBy": [
+    {
+      "id": "22d25ef5-bf01-4c65-98bc-b3a145730651",
+      "apiId": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+      "apiName": "checkout-api",
+      "consumerServiceId": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+      "consumerServiceName": "web-app",
+      "operationKey": null,
+      "source": "manual"
+    }
+  ],
+  "manifest": null
+}

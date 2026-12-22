@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "4689018f-c41e-415f-adb0-7f3838916647",
+      "name": "payments",
+      "description": "Payment processing",
+      "members": 0,
+      "services": 1
+    },
+    {
+      "id": "91e9be8c-2b67-4138-87f6-640acc0aafb4",
+      "name": "platform",
+      "description": "Orders, inventory and notifications",
+      "members": 1,
+      "services": 3
+    },
+    {
+      "id": "06e4d5e7-be33-4977-a3f3-7bbbc115c712",
+      "name": "storefront",
+      "description": "Customer-facing apps",
+      "members": 0,
+      "services": 2
+    }
+  ]
+}

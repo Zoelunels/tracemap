@@ -1,0 +1,46 @@
+{
+  "id": "1ef09902-31b1-465b-899e-cda0f055f779",
+  "name": "orders-api",
+  "serviceId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+  "serviceName": "orders",
+  "teamId": "91e9be8c-2b67-4138-87f6-640acc0aafb4",
+  "gatePolicy": "any_breaking",
+  "description": null,
+  "createdAt": "2027-03-15T10:00:00.000Z",
+  "canWrite": false,
+  "versions": [
+    {
+      "id": "03c5fd85-66b2-41a1-9c58-eadeb4f67175",
+      "label": "1.2.0",
+      "status": "draft",
+      "title": "Orders API",
+      "operationCount": 4,
+      "contentHash": "3b555d1d0057c7d624190b93e8825e2f2a6e8aa69e2edc1c429da7b19ed2136b",
+      "overrideReason": null,
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "e5325a31-7932-4527-a59d-309f8e7c9937",
+      "label": "1.1.0",
+      "status": "published",
+      "title": "Orders API",
+      "operationCount": 5,
+      "contentHash": "b96c532a6665a38211b7b40743fb2acd8474382cb8d6cb025af4be9889335fb9",
+      "overrideReason": null,
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "publishedAt": "2027-03-15T10:00:00.000Z"
+    },
+    {
+      "id": "b1c0ed87-7cd9-4904-9039-19f4fa0c9bc6",
+      "label": "1.0.0",
+      "status": "published",
+      "title": "Orders API",
+      "operationCount": 4,
+      "contentHash": "44d89386a3772c6e49af41f53907a977dc05e6cd0ad4ca39bce203b01856b660",
+      "overrideReason": null,
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "publishedAt": "2027-03-15T10:00:00.000Z"
+    }
+  ]
+}

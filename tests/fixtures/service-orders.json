@@ -1,0 +1,86 @@
+{
+  "id": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+  "name": "orders",
+  "description": "Order lifecycle",
+  "teamId": "91e9be8c-2b67-4138-87f6-640acc0aafb4",
+  "teamName": "platform",
+  "createdAt": "2027-03-15T10:00:00.000Z",
+  "canWrite": true,
+  "apis": [
+    {
+      "id": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "name": "orders-api",
+      "description": null,
+      "gatePolicy": "any_breaking",
+      "latest": "1.1.0"
+    }
+  ],
+  "consumes": [
+    {
+      "id": "12bda40d-d03b-4cce-a05e-68fb887f4a21",
+      "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+      "apiName": "inventory-api",
+      "providerServiceId": "cbb529eb-89e1-4ef2-92a2-8d6f7da8908f",
+      "providerServiceName": "inventory",
+      "operationKey": "GET /stock/{}",
+      "source": "manual"
+    },
+    {
+      "id": "6905fb3e-2c38-46c7-a496-6e882b51e378",
+      "apiId": "66578f33-9056-4f38-aec9-b48513ac0fd2",
+      "apiName": "notifications-api",
+      "providerServiceId": "19c315e6-f4e5-49b2-8da9-306244736ed0",
+      "providerServiceName": "notifications",
+      "operationKey": "POST /messages",
+      "source": "manual"
+    }
+  ],
+  "consumedBy": [
+    {
+      "id": "1ab2c4e3-51ab-4d4c-b72c-820d65872e56",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "consumerServiceId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "consumerServiceName": "checkout-bff",
+      "operationKey": "GET /orders/{}",
+      "source": "manual"
+    },
+    {
+      "id": "30130e4a-96d5-451b-93e8-46dfc21ee0cc",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "consumerServiceId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "consumerServiceName": "checkout-bff",
+      "operationKey": "POST /orders",
+      "source": "manual"
+    },
+    {
+      "id": "377d1f95-21e8-431e-96b5-dde0206b5b14",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "consumerServiceId": "19c315e6-f4e5-49b2-8da9-306244736ed0",
+      "consumerServiceName": "notifications",
+      "operationKey": "GET /orders/{}",
+      "source": "manual"
+    },
+    {
+      "id": "3cace6a7-e077-41a8-a8af-3531f1cf45e7",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "consumerServiceId": "3812ee61-ea89-4835-b908-0bf55de68b44",
+      "consumerServiceName": "payments",
+      "operationKey": "GET /orders/{}",
+      "source": "manual"
+    },
+    {
+      "id": "ff181fd2-052b-4c50-9b4b-e5edd8108795",
+      "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "apiName": "orders-api",
+      "consumerServiceId": "3812ee61-ea89-4835-b908-0bf55de68b44",
+      "consumerServiceName": "payments",
+      "operationKey": "POST /orders/{}/refunds",
+      "source": "manual"
+    }
+  ],
+  "manifest": null
+}

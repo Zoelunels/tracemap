@@ -1,0 +1,12 @@
+# Extends the default ruleset. Only intentionally fake values are allowlisted.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Values used only by tests and the synthetic demo"
+regexes = [
+  # tests/e2e/helpers.ts: a random password generated per E2E run (Pw1-<uuid>); nothing real is stored.
+  '''Pw1-\$\{crypto\.randomUUID\(\)\}''',
+  # Captured fixtures: token values are replaced with this placeholder before they are written.
+  '''redacted-token''',
+]

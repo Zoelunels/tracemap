@@ -1,0 +1,25 @@
+{
+  "outcome": "invalid",
+  "passing": false,
+  "reason": "The candidate cannot be analysed (PARSE_ERROR): Invalid YAML: Flow sequence in block collection must be sufficiently indented and end with a ]",
+  "blocking": [],
+  "reportId": "64493e7d-465b-4750-8cdf-2b00c7dd599b",
+  "api": {
+    "id": "1ef09902-31b1-465b-899e-cda0f055f779",
+    "name": "orders-api",
+    "service": "orders"
+  },
+  "base": null,
+  "candidate": {
+    "label": null,
+    "hash": "2f2cf283b4c24f8440561cb42e11f37f81155efccb7285e6badbbe52e74dac8d"
+  },
+  "complete": false,
+  "counts": null,
+  "changes": [],
+  "impact": null,
+  "error": {
+    "code": "PARSE_ERROR",
+    "message": "Invalid YAML: Flow sequence in block collection must be sufficiently indented and end with a ]"
+  }
+}

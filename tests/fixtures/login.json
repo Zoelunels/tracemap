@@ -1,0 +1,9 @@
+{
+  "token": "redacted-token",
+  "expiresAt": "2027-03-15T18:00:00.000Z",
+  "user": {
+    "id": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+    "email": "owner@demo.tracemap.example",
+    "name": "Demo Owner"
+  }
+}

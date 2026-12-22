@@ -1,0 +1,60 @@
+{
+  "direct": [
+    {
+      "service": {
+        "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+        "name": "checkout-bff"
+      },
+      "operations": [
+        "GET /orders/{}",
+        "POST /orders"
+      ]
+    },
+    {
+      "service": {
+        "id": "19c315e6-f4e5-49b2-8da9-306244736ed0",
+        "name": "notifications"
+      },
+      "operations": [
+        "GET /orders/{}"
+      ]
+    },
+    {
+      "service": {
+        "id": "3812ee61-ea89-4835-b908-0bf55de68b44",
+        "name": "payments"
+      },
+      "operations": [
+        "GET /orders/{}",
+        "POST /orders/{}/refunds"
+      ]
+    }
+  ],
+  "indirect": [
+    {
+      "service": {
+        "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+        "name": "web-app"
+      },
+      "path": [
+        {
+          "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+          "name": "web-app"
+        },
+        {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        {
+          "id": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+          "name": "orders"
+        }
+      ],
+      "through": {
+        "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+        "name": "checkout-bff"
+      }
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,57 @@
+{
+  "id": "e5325a31-7932-4527-a59d-309f8e7c9937",
+  "label": "1.1.0",
+  "status": "published",
+  "format": "json",
+  "contentHash": "b96c532a6665a38211b7b40743fb2acd8474382cb8d6cb025af4be9889335fb9",
+  "title": "Orders API",
+  "operationCount": 5,
+  "overrideReason": null,
+  "createdAt": "2027-03-15T10:00:00.000Z",
+  "publishedAt": "2027-03-15T10:00:00.000Z",
+  "createdByName": "Demo Owner",
+  "createdByTokenName": null,
+  "publishedByName": "Demo Owner",
+  "operations": [
+    {
+      "key": "GET /orders",
+      "method": "GET",
+      "path": "/orders",
+      "operationId": "listOrders",
+      "summary": null,
+      "deprecated": false
+    },
+    {
+      "key": "POST /orders",
+      "method": "POST",
+      "path": "/orders",
+      "operationId": "createOrder",
+      "summary": null,
+      "deprecated": false
+    },
+    {
+      "key": "DELETE /orders/{}",
+      "method": "DELETE",
+      "path": "/orders/{id}",
+      "operationId": "cancelOrder",
+      "summary": null,
+      "deprecated": false
+    },
+    {
+      "key": "GET /orders/{}",
+      "method": "GET",
+      "path": "/orders/{id}",
+      "operationId": "getOrder",
+      "summary": null,
+      "deprecated": false
+    },
+    {
+      "key": "POST /orders/{}/refunds",
+      "method": "POST",
+      "path": "/orders/{id}/refunds",
+      "operationId": "refundOrder",
+      "summary": null,
+      "deprecated": false
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "d2eda34d-7372-4890-880b-b2f40db35fbc",
+  "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+  "kind": "check",
+  "baseVersionId": "e5325a31-7932-4527-a59d-309f8e7c9937",
+  "headVersionId": null,
+  "candidateLabel": "1.2.0",
+  "candidateHash": "3b555d1d0057c7d624190b93e8825e2f2a6e8aa69e2edc1c429da7b19ed2136b",
+  "outcome": "fail",
+  "reason": "2 breaking changes in 2 operations compared with 1.1.0, affecting 1 consuming service.",
+  "complete": true,
+  "counts": {
+    "unknown": 0,
+    "breaking": 2,
+    "non_breaking": 0,
+    "potentially_breaking": 0
+  },
+  "changes": [
+    {
+      "path": "/orders/{id}",
+      "rule": "OP-REMOVED",
+      "method": "DELETE",
+      "message": "DELETE /orders/{id} was removed",
+      "location": null,
+      "severity": "breaking",
+      "operation": "DELETE /orders/{}"
+    },
+    {
+      "path": "/orders",
+      "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+      "method": "POST",
+      "message": "Required request field added at request.body[application/json].channel",
+      "location": "request.body[application/json].channel",
+      "severity": "breaking",
+      "operation": "POST /orders"
+    }
+  ],
+  "impact": {
+    "direct": [
+      {
+        "worst": "breaking",
+        "changes": [
+          {
+            "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+            "location": "request.body[application/json].channel",
+            "severity": "breaking",
+            "operation": "POST /orders"
+          }
+        ],
+        "service": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        "wholeApi": false
+      }
+    ],
+    "indirect": [
+      {
+        "path": [
+          {
+            "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+            "name": "web-app"
+          },
+          {
+            "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+            "name": "checkout-bff"
+          },
+          {
+            "id": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+            "name": "orders"
+          }
+        ],
+        "worst": "breaking",
+        "service": {
+          "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+          "name": "web-app"
+        },
+        "through": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "createdAt": "2027-03-15T10:00:00.000Z",
+  "apiName": "orders-api",
+  "serviceName": "orders",
+  "baseLabel": "1.1.0",
+  "headLabel": null,
+  "createdByName": "Demo Owner",
+  "createdByTokenName": null
+}

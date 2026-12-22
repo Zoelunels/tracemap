@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "id": "cdf639d5-f8da-4fb0-b483-2f72a1fc089e",
+      "kind": "check",
+      "outcome": "pass",
+      "reason": "No breaking or potentially breaking change compared with 1.1.0.",
+      "complete": true,
+      "counts": {
+        "unknown": 0,
+        "breaking": 0,
+        "non_breaking": 0,
+        "potentially_breaking": 0
+      },
+      "candidateLabel": "1.1.1",
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "baseLabel": "1.1.0",
+      "headLabel": null,
+      "createdByName": "Demo Owner",
+      "createdByTokenName": null,
+      "directImpacts": 0,
+      "indirectImpacts": 0
+    },
+    {
+      "id": "d2eda34d-7372-4890-880b-b2f40db35fbc",
+      "kind": "check",
+      "outcome": "fail",
+      "reason": "2 breaking changes in 2 operations compared with 1.1.0, affecting 1 consuming service.",
+      "complete": true,
+      "counts": {
+        "unknown": 0,
+        "breaking": 2,
+        "non_breaking": 0,
+        "potentially_breaking": 0
+      },
+      "candidateLabel": "1.2.0",
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "baseLabel": "1.1.0",
+      "headLabel": null,
+      "createdByName": "Demo Owner",
+      "createdByTokenName": null,
+      "directImpacts": 1,
+      "indirectImpacts": 1
+    },
+    {
+      "id": "dfafb598-5bea-4d76-8395-6bede79b14c9",
+      "kind": "publish",
+      "outcome": "published",
+      "reason": "Published; compared with 1.0.0",
+      "complete": true,
+      "counts": {
+        "unknown": 0,
+        "breaking": 0,
+        "non_breaking": 4,
+        "potentially_breaking": 3
+      },
+      "candidateLabel": null,
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "baseLabel": "1.0.0",
+      "headLabel": "1.1.0",
+      "createdByName": "Demo Owner",
+      "createdByTokenName": null,
+      "directImpacts": 0,
+      "indirectImpacts": 0
+    },
+    {
+      "id": "f6949b57-e56e-40fb-877d-bb1de3adb4d9",
+      "kind": "publish",
+      "outcome": "published",
+      "reason": "Published; first version",
+      "complete": true,
+      "counts": {},
+      "candidateLabel": null,
+      "createdAt": "2027-03-15T10:00:00.000Z",
+      "baseLabel": null,
+      "headLabel": "1.0.0",
+      "createdByName": "Demo Owner",
+      "createdByTokenName": null,
+      "directImpacts": 0,
+      "indirectImpacts": 0
+    }
+  ],
+  "total": 4,
+  "limit": 50,
+  "offset": 0
+}

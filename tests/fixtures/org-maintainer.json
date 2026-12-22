@@ -1,0 +1,21 @@
+{
+  "id": "8a028665-1963-4270-b2ed-85f664c63786",
+  "name": "Northwind Commerce (synthetic data)",
+  "demo": true,
+  "role": "maintainer",
+  "teamIds": [
+    "91e9be8c-2b67-4138-87f6-640acc0aafb4"
+  ],
+  "permissions": [
+    "gate.run",
+    "org.read",
+    "service.create",
+    "service.write"
+  ],
+  "counts": {
+    "services": 6,
+    "apis": 5,
+    "dependencies": 10,
+    "members": 3
+  }
+}

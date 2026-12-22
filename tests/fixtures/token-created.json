@@ -1,0 +1,11 @@
+{
+  "id": "f91b9228-688c-4788-9251-c8d870524ac3",
+  "name": "orders pipeline",
+  "prefix": "tm_PP6T8an",
+  "scopes": [
+    "check",
+    "upload"
+  ],
+  "expiresAt": null,
+  "token": "redacted-token"
+}

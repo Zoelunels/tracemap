@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "8a028665-1963-4270-b2ed-85f664c63786",
+      "name": "Northwind Commerce (synthetic data)",
+      "role": "owner",
+      "demo": true
+    }
+  ]
+}

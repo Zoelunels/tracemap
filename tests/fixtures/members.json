@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "userId": "bfd902a4-80cf-49d5-89e8-dbcc0a3cad15",
+      "name": "Demo Maintainer",
+      "email": "maintainer@demo.tracemap.example",
+      "role": "maintainer",
+      "teams": [
+        "platform"
+      ]
+    },
+    {
+      "userId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "name": "Demo Owner",
+      "email": "owner@demo.tracemap.example",
+      "role": "owner",
+      "teams": []
+    },
+    {
+      "userId": "db09e8f8-ea74-4e01-b9d3-55e420791528",
+      "name": "Demo Viewer",
+      "email": "viewer@demo.tracemap.example",
+      "role": "viewer",
+      "teams": []
+    }
+  ]
+}

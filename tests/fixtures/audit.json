@@ -1,0 +1,324 @@
+{
+  "items": [
+    {
+      "id": 41,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "gate.checked",
+      "targetType": "api",
+      "targetId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "metadata": {
+        "base": "1.1.0",
+        "outcome": "fail",
+        "reportId": "d2eda34d-7372-4890-880b-b2f40db35fbc",
+        "candidate": "1.2.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.428Z"
+    },
+    {
+      "id": 40,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "gate.checked",
+      "targetType": "api",
+      "targetId": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "metadata": {
+        "base": "1.1.0",
+        "outcome": "pass",
+        "reportId": "cdf639d5-f8da-4fb0-b483-2f72a1fc089e",
+        "candidate": "1.1.1"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.413Z"
+    },
+    {
+      "id": 39,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+      "metadata": {
+        "apiId": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+        "operations": [
+          null
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.384Z"
+    },
+    {
+      "id": 38,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+      "metadata": {
+        "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+        "operations": [
+          "GET /stock/{}"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.372Z"
+    },
+    {
+      "id": 37,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+      "metadata": {
+        "apiId": "66578f33-9056-4f38-aec9-b48513ac0fd2",
+        "operations": [
+          "POST /messages"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.359Z"
+    },
+    {
+      "id": 36,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "19c315e6-f4e5-49b2-8da9-306244736ed0",
+      "metadata": {
+        "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+        "operations": [
+          "GET /orders/{}"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.343Z"
+    },
+    {
+      "id": 35,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "3812ee61-ea89-4835-b908-0bf55de68b44",
+      "metadata": {
+        "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+        "operations": [
+          "GET /orders/{}",
+          "POST /orders/{}/refunds"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.325Z"
+    },
+    {
+      "id": 34,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "metadata": {
+        "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+        "operations": [
+          "POST /reservations"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.311Z"
+    },
+    {
+      "id": 33,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "metadata": {
+        "apiId": "1686d710-026b-432c-935a-3d279f654042",
+        "operations": [
+          null
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.298Z"
+    },
+    {
+      "id": 32,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "dependency.created",
+      "targetType": "service",
+      "targetId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "metadata": {
+        "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+        "operations": [
+          "GET /orders/{}",
+          "POST /orders"
+        ]
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.265Z"
+    },
+    {
+      "id": 31,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.uploaded",
+      "targetType": "api_version",
+      "targetId": "03c5fd85-66b2-41a1-9c58-eadeb4f67175",
+      "metadata": {
+        "hash": "3b555d1d0057c7d624190b93e8825e2f2a6e8aa69e2edc1c429da7b19ed2136b",
+        "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+        "label": "1.2.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.239Z"
+    },
+    {
+      "id": 30,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.published",
+      "targetType": "api_version",
+      "targetId": "4c00ba52-88f1-4029-8c0c-abf6a504b233",
+      "metadata": {
+        "base": null,
+        "apiId": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+        "label": "1.0.0",
+        "reportId": "6f7f241b-5b25-46f2-89ca-de00c33271a2"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.223Z"
+    },
+    {
+      "id": 29,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.uploaded",
+      "targetType": "api_version",
+      "targetId": "4c00ba52-88f1-4029-8c0c-abf6a504b233",
+      "metadata": {
+        "hash": "93af4ec5021fc48515ad9399ed758673a8c2ceb05e5fcf7cdab9a7ae4702b11f",
+        "apiId": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+        "label": "1.0.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.207Z"
+    },
+    {
+      "id": 28,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.published",
+      "targetType": "api_version",
+      "targetId": "c6e25adc-c67e-48cf-b4c8-846b308d01c4",
+      "metadata": {
+        "base": null,
+        "apiId": "1686d710-026b-432c-935a-3d279f654042",
+        "label": "1.0.0",
+        "reportId": "c0fe06fa-9978-4c1f-8085-e25cf7b0cc1d"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.191Z"
+    },
+    {
+      "id": 27,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.uploaded",
+      "targetType": "api_version",
+      "targetId": "c6e25adc-c67e-48cf-b4c8-846b308d01c4",
+      "metadata": {
+        "hash": "fb92721980769f8d9f3f2fc697402c3f9a22e8c4f9ef62792bbf826471444153",
+        "apiId": "1686d710-026b-432c-935a-3d279f654042",
+        "label": "1.0.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.176Z"
+    },
+    {
+      "id": 26,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.published",
+      "targetType": "api_version",
+      "targetId": "76c3da6a-d3a3-49c4-81d7-50306c5dd233",
+      "metadata": {
+        "base": null,
+        "apiId": "66578f33-9056-4f38-aec9-b48513ac0fd2",
+        "label": "1.0.0",
+        "reportId": "05b1b81f-a3ad-4619-bcbf-6cb881a808ef"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.159Z"
+    },
+    {
+      "id": 25,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.uploaded",
+      "targetType": "api_version",
+      "targetId": "76c3da6a-d3a3-49c4-81d7-50306c5dd233",
+      "metadata": {
+        "hash": "961447c86bac30716930aa26004d5eda968ba165aaa461dae54a5087c396d159",
+        "apiId": "66578f33-9056-4f38-aec9-b48513ac0fd2",
+        "label": "1.0.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.141Z"
+    },
+    {
+      "id": 24,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.published",
+      "targetType": "api_version",
+      "targetId": "f0e9268a-d870-41a1-92a9-361846838c89",
+      "metadata": {
+        "base": null,
+        "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+        "label": "1.0.0",
+        "reportId": "a33a40c7-95de-4784-9d51-e74fe04e66d5"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.117Z"
+    },
+    {
+      "id": 23,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.uploaded",
+      "targetType": "api_version",
+      "targetId": "f0e9268a-d870-41a1-92a9-361846838c89",
+      "metadata": {
+        "hash": "86ee405582f989c902d9698c3d1558f8ed0279d4627595907023385f18b5915c",
+        "apiId": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+        "label": "1.0.0"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.097Z"
+    },
+    {
+      "id": 22,
+      "actorId": "34cb8e7b-15fc-4f21-9e99-da6f3c121b3e",
+      "actorName": "Demo Owner",
+      "action": "version.published",
+      "targetType": "api_version",
+      "targetId": "e5325a31-7932-4527-a59d-309f8e7c9937",
+      "metadata": {
+        "base": "1.0.0",
+        "apiId": "1ef09902-31b1-465b-899e-cda0f055f779",
+        "label": "1.1.0",
+        "reportId": "dfafb598-5bea-4d76-8395-6bede79b14c9"
+      },
+      "requestId": "seed",
+      "createdAt": "2026-12-22T10:28:08.070Z"
+    }
+  ],
+  "total": 41,
+  "limit": 20,
+  "offset": 0
+}

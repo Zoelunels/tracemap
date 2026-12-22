@@ -1,0 +1,114 @@
+{
+  "outcome": "fail",
+  "passing": false,
+  "reason": "2 breaking changes in 2 operations compared with 1.1.0, affecting 1 consuming service.",
+  "blocking": [
+    {
+      "rule": "OP-REMOVED",
+      "severity": "breaking",
+      "operation": "DELETE /orders/{}",
+      "path": "/orders/{id}",
+      "method": "DELETE",
+      "location": null,
+      "message": "DELETE /orders/{id} was removed"
+    },
+    {
+      "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+      "severity": "breaking",
+      "operation": "POST /orders",
+      "path": "/orders",
+      "method": "POST",
+      "location": "request.body[application/json].channel",
+      "message": "Required request field added at request.body[application/json].channel"
+    }
+  ],
+  "reportId": "465b30de-e70a-45e3-ae01-0b9f0e499f1d",
+  "api": {
+    "id": "1ef09902-31b1-465b-899e-cda0f055f779",
+    "name": "orders-api",
+    "service": "orders"
+  },
+  "base": {
+    "id": "e5325a31-7932-4527-a59d-309f8e7c9937",
+    "label": "1.1.0"
+  },
+  "candidate": {
+    "label": "1.2.0",
+    "hash": "3b555d1d0057c7d624190b93e8825e2f2a6e8aa69e2edc1c429da7b19ed2136b"
+  },
+  "complete": true,
+  "counts": {
+    "breaking": 2,
+    "potentially_breaking": 0,
+    "non_breaking": 0,
+    "unknown": 0
+  },
+  "changes": [
+    {
+      "rule": "OP-REMOVED",
+      "severity": "breaking",
+      "operation": "DELETE /orders/{}",
+      "path": "/orders/{id}",
+      "method": "DELETE",
+      "location": null,
+      "message": "DELETE /orders/{id} was removed"
+    },
+    {
+      "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+      "severity": "breaking",
+      "operation": "POST /orders",
+      "path": "/orders",
+      "method": "POST",
+      "location": "request.body[application/json].channel",
+      "message": "Required request field added at request.body[application/json].channel"
+    }
+  ],
+  "impact": {
+    "direct": [
+      {
+        "service": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        "wholeApi": false,
+        "worst": "breaking",
+        "changes": [
+          {
+            "operation": "POST /orders",
+            "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+            "severity": "breaking",
+            "location": "request.body[application/json].channel"
+          }
+        ]
+      }
+    ],
+    "indirect": [
+      {
+        "service": {
+          "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+          "name": "web-app"
+        },
+        "path": [
+          {
+            "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+            "name": "web-app"
+          },
+          {
+            "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+            "name": "checkout-bff"
+          },
+          {
+            "id": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+            "name": "orders"
+          }
+        ],
+        "through": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        "worst": "breaking"
+      }
+    ],
+    "truncated": false
+  }
+}

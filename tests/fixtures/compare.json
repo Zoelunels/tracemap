@@ -1,0 +1,90 @@
+{
+  "base": {
+    "id": "e5325a31-7932-4527-a59d-309f8e7c9937",
+    "label": "1.1.0",
+    "status": "published"
+  },
+  "head": {
+    "id": "03c5fd85-66b2-41a1-9c58-eadeb4f67175",
+    "label": "1.2.0",
+    "status": "draft"
+  },
+  "diff": {
+    "changes": [
+      {
+        "rule": "OP-REMOVED",
+        "severity": "breaking",
+        "operation": "DELETE /orders/{}",
+        "path": "/orders/{id}",
+        "method": "DELETE",
+        "location": null,
+        "message": "DELETE /orders/{id} was removed"
+      },
+      {
+        "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+        "severity": "breaking",
+        "operation": "POST /orders",
+        "path": "/orders",
+        "method": "POST",
+        "location": "request.body[application/json].channel",
+        "message": "Required request field added at request.body[application/json].channel"
+      }
+    ],
+    "complete": true,
+    "counts": {
+      "breaking": 2,
+      "potentially_breaking": 0,
+      "non_breaking": 0,
+      "unknown": 0
+    }
+  },
+  "impact": {
+    "direct": [
+      {
+        "service": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        "wholeApi": false,
+        "worst": "breaking",
+        "changes": [
+          {
+            "operation": "POST /orders",
+            "rule": "REQ-PROPERTY-REQUIRED-ADDED",
+            "severity": "breaking",
+            "location": "request.body[application/json].channel"
+          }
+        ]
+      }
+    ],
+    "indirect": [
+      {
+        "service": {
+          "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+          "name": "web-app"
+        },
+        "path": [
+          {
+            "id": "9eb2a7fc-2a9c-430b-9fbb-a58e67da3386",
+            "name": "web-app"
+          },
+          {
+            "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+            "name": "checkout-bff"
+          },
+          {
+            "id": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+            "name": "orders"
+          }
+        ],
+        "through": {
+          "id": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+          "name": "checkout-bff"
+        },
+        "worst": "breaking"
+      }
+    ],
+    "truncated": false
+  },
+  "canWrite": true
+}

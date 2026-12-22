@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "30d17a15-ce3e-45ca-ae55-e5cd3a441dd7",
+      "name": "checkout-api",
+      "gatePolicy": "any_breaking",
+      "serviceId": "73d781d4-266c-4736-aa7a-bb0ae64e23b0",
+      "serviceName": "checkout-bff",
+      "latest": "1.0.0",
+      "consumers": 1
+    },
+    {
+      "id": "ce95d290-dc10-43d8-9fe4-e85350ae972e",
+      "name": "inventory-api",
+      "gatePolicy": "any_breaking",
+      "serviceId": "cbb529eb-89e1-4ef2-92a2-8d6f7da8908f",
+      "serviceName": "inventory",
+      "latest": "1.0.0",
+      "consumers": 2
+    },
+    {
+      "id": "66578f33-9056-4f38-aec9-b48513ac0fd2",
+      "name": "notifications-api",
+      "gatePolicy": "consumers_only",
+      "serviceId": "19c315e6-f4e5-49b2-8da9-306244736ed0",
+      "serviceName": "notifications",
+      "latest": "1.0.0",
+      "consumers": 1
+    },
+    {
+      "id": "1ef09902-31b1-465b-899e-cda0f055f779",
+      "name": "orders-api",
+      "gatePolicy": "any_breaking",
+      "serviceId": "4ac27804-be96-4a71-8001-ad08251a3f9d",
+      "serviceName": "orders",
+      "latest": "1.1.0",
+      "consumers": 3
+    },
+    {
+      "id": "1686d710-026b-432c-935a-3d279f654042",
+      "name": "payments-api",
+      "gatePolicy": "any_breaking",
+      "serviceId": "3812ee61-ea89-4835-b908-0bf55de68b44",
+      "serviceName": "payments",
+      "latest": "1.0.0",
+      "consumers": 1
+    }
+  ]
+}

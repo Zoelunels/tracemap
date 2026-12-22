@@ -1,0 +1,644 @@
+{
+  "items": [
+    {
+      "id": "OP-REMOVED",
+      "title": "Operation removed",
+      "context": "operation",
+      "severity": "breaking",
+      "trigger": "An operation (method + path shape) in the base has no counterpart in the head.",
+      "cases": [
+        "operation-removed"
+      ]
+    },
+    {
+      "id": "OP-ADDED",
+      "title": "Operation added",
+      "context": "operation",
+      "severity": "non_breaking",
+      "trigger": "An operation in the head has no counterpart in the base.",
+      "cases": [
+        "operation-added"
+      ]
+    },
+    {
+      "id": "OP-DEPRECATED",
+      "title": "Operation deprecated",
+      "context": "operation",
+      "severity": "non_breaking",
+      "trigger": "`deprecated` changed from false/absent to true. Clients keep working; it is a notice.",
+      "cases": [
+        "operation-deprecated"
+      ]
+    },
+    {
+      "id": "OP-ID-CHANGED",
+      "title": "operationId changed",
+      "context": "operation",
+      "severity": "potentially_breaking",
+      "trigger": "The operationId differs (or was added/removed). Generated clients name methods after it.",
+      "cases": [
+        "operation-id-changed"
+      ]
+    },
+    {
+      "id": "OP-PATH-PARAM-RENAMED",
+      "title": "Path parameter renamed",
+      "context": "operation",
+      "severity": "non_breaking",
+      "trigger": "A path template keeps its shape but a parameter name changes (`/orders/{id}` → `/orders/{orderId}`). The URL a client builds is unchanged.",
+      "cases": [
+        "path-param-renamed"
+      ]
+    },
+    {
+      "id": "OP-SECURITY-ADDED",
+      "title": "Authentication now required",
+      "context": "operation",
+      "severity": "breaking",
+      "trigger": "The base allowed anonymous calls (no requirement, or an empty `{}` alternative) and the head requires at least one scheme.",
+      "cases": [
+        "security-added"
+      ]
+    },
+    {
+      "id": "OP-SECURITY-CHANGED",
+      "title": "Security requirements changed",
+      "context": "operation",
+      "severity": "potentially_breaking",
+      "trigger": "Both versions require authentication but the alternatives differ (other schemes, other scopes, or a changed scheme definition).",
+      "cases": [
+        "security-changed"
+      ]
+    },
+    {
+      "id": "OP-SECURITY-REMOVED",
+      "title": "Authentication no longer required",
+      "context": "operation",
+      "severity": "non_breaking",
+      "trigger": "The base required authentication and the head allows anonymous calls.",
+      "cases": [
+        "security-removed"
+      ]
+    },
+    {
+      "id": "REQ-PARAM-REQUIRED-ADDED",
+      "title": "Required parameter added",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A query, header or cookie parameter that is required exists only in the head.",
+      "cases": [
+        "param-required-added"
+      ]
+    },
+    {
+      "id": "REQ-PARAM-OPTIONAL-ADDED",
+      "title": "Optional parameter added",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "An optional parameter exists only in the head.",
+      "cases": [
+        "param-optional-added"
+      ]
+    },
+    {
+      "id": "REQ-PARAM-REMOVED",
+      "title": "Parameter removed",
+      "context": "request",
+      "severity": "potentially_breaking",
+      "trigger": "A parameter exists only in the base. Clients may still send it; most servers ignore it, but its effect is gone.",
+      "cases": [
+        "param-removed"
+      ]
+    },
+    {
+      "id": "REQ-PARAM-BECAME-REQUIRED",
+      "title": "Parameter became required",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A parameter present in both is optional in the base and required in the head.",
+      "cases": [
+        "param-became-required"
+      ]
+    },
+    {
+      "id": "REQ-PARAM-BECAME-OPTIONAL",
+      "title": "Parameter became optional",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "A parameter present in both is required in the base and optional in the head.",
+      "cases": [
+        "param-became-optional"
+      ]
+    },
+    {
+      "id": "REQ-BODY-BECAME-REQUIRED",
+      "title": "Request body now required",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "The base had no request body or an optional one; the head requires one.",
+      "cases": [
+        "body-became-required",
+        "body-added-required"
+      ]
+    },
+    {
+      "id": "REQ-BODY-REMOVED",
+      "title": "Request body removed",
+      "context": "request",
+      "severity": "potentially_breaking",
+      "trigger": "The base accepted a request body and the head declares none.",
+      "cases": [
+        "body-removed"
+      ]
+    },
+    {
+      "id": "REQ-MEDIA-TYPE-REMOVED",
+      "title": "Request media type no longer accepted",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A request body media type (parameters such as charset ignored) exists only in the base.",
+      "cases": [
+        "request-media-type-removed"
+      ]
+    },
+    {
+      "id": "REQ-MEDIA-TYPE-ADDED",
+      "title": "Request media type added",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "A request body media type exists only in the head.",
+      "cases": [
+        "request-media-type-added"
+      ]
+    },
+    {
+      "id": "REQ-TYPE-NARROWED",
+      "title": "Request type narrowed",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A value the base accepted is rejected by the head's type: some base type (null excluded) is not accepted by the head (`integer` is accepted by `number`; no type means any).",
+      "cases": [
+        "request-type-narrowed",
+        "request-type-changed",
+        "param-type-changed",
+        "path-param-type-changed"
+      ]
+    },
+    {
+      "id": "REQ-TYPE-WIDENED",
+      "title": "Request type widened",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "The head accepts every base type and more (e.g. `integer` → `number`). Reported only when not narrowed.",
+      "cases": [
+        "request-type-widened"
+      ]
+    },
+    {
+      "id": "REQ-NULLABLE-REMOVED",
+      "title": "Request no longer accepts null",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "The base allowed null (3.0 `nullable: true` or a `null` type) and the head does not.",
+      "cases": [
+        "request-nullable-removed",
+        "nullable-3-0"
+      ]
+    },
+    {
+      "id": "REQ-NULLABLE-ADDED",
+      "title": "Request accepts null",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "The head allows null where the base did not.",
+      "cases": [
+        "request-nullable-added"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-REQUIRED-ADDED",
+      "title": "Required request field added",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "An object property exists only in the head and is required (read-only properties are ignored).",
+      "cases": [
+        "request-required-field-added",
+        "ref-component-changed"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-OPTIONAL-ADDED",
+      "title": "Optional request field added",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "An object property exists only in the head and is optional.",
+      "cases": [
+        "request-optional-field-added"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-BECAME-REQUIRED",
+      "title": "Request field became required",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A property in both is optional in the base and required in the head.",
+      "cases": [
+        "request-field-became-required"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-BECAME-OPTIONAL",
+      "title": "Request field became optional",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "A property in both is required in the base and optional in the head.",
+      "cases": [
+        "request-field-became-optional"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-REMOVED",
+      "title": "Request field removed",
+      "context": "request",
+      "severity": "potentially_breaking",
+      "trigger": "A property exists only in the base and the head still allows unknown properties. Clients may keep sending it; its effect is gone.",
+      "cases": [
+        "request-field-removed"
+      ]
+    },
+    {
+      "id": "REQ-PROPERTY-REMOVED-CLOSED",
+      "title": "Request field removed from a closed object",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A property exists only in the base and the head sets `additionalProperties: false`, so a client that still sends it is rejected.",
+      "cases": [
+        "request-field-removed-closed"
+      ]
+    },
+    {
+      "id": "REQ-ENUM-VALUE-REMOVED",
+      "title": "Request enum value removed",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A value in the base enum is missing from the head enum.",
+      "cases": [
+        "request-enum-value-removed"
+      ]
+    },
+    {
+      "id": "REQ-ENUM-VALUE-ADDED",
+      "title": "Request enum value added",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "The head enum has a value the base enum did not.",
+      "cases": [
+        "request-enum-value-added"
+      ]
+    },
+    {
+      "id": "REQ-ENUM-INTRODUCED",
+      "title": "Request value restricted to an enum",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "The base had no enum (or `const`) and the head restricts the value to a list.",
+      "cases": [
+        "request-enum-introduced"
+      ]
+    },
+    {
+      "id": "REQ-CONSTRAINT-TIGHTENED",
+      "title": "Request constraint tightened",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "minLength/minimum/minItems/exclusiveMinimum rose, maxLength/maximum/maxItems/exclusiveMaximum fell (or appeared), or pattern/multipleOf changed.",
+      "cases": [
+        "request-constraint-tightened"
+      ]
+    },
+    {
+      "id": "REQ-FORMAT-CHANGED",
+      "title": "Request format changed",
+      "context": "request",
+      "severity": "potentially_breaking",
+      "trigger": "The `format` keyword was added, removed or changed.",
+      "cases": [
+        "format-changed"
+      ]
+    },
+    {
+      "id": "REQ-ADDITIONAL-PROPERTIES-RESTRICTED",
+      "title": "Request object closed",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "The base allowed unknown properties and the head sets `additionalProperties: false`.",
+      "cases": [
+        "request-additional-properties-restricted"
+      ]
+    },
+    {
+      "id": "REQ-VARIANT-REMOVED",
+      "title": "Request variant removed",
+      "context": "request",
+      "severity": "breaking",
+      "trigger": "A oneOf/anyOf alternative of the base has no structurally identical alternative in the head. A modified alternative counts as removed + added.",
+      "cases": [
+        "request-variant-removed"
+      ]
+    },
+    {
+      "id": "REQ-VARIANT-ADDED",
+      "title": "Request variant added",
+      "context": "request",
+      "severity": "non_breaking",
+      "trigger": "A oneOf/anyOf alternative exists only in the head.",
+      "cases": [
+        "request-variant-added"
+      ]
+    },
+    {
+      "id": "RES-SUCCESS-STATUS-REMOVED",
+      "title": "Success response removed",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "A 2xx status (or 2XX range) in the base is missing from the head.",
+      "cases": [
+        "response-success-status-removed"
+      ]
+    },
+    {
+      "id": "RES-SUCCESS-STATUS-ADDED",
+      "title": "Success response added",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "A 2xx status exists only in the head. Clients written for one success code may not handle another.",
+      "cases": [
+        "response-success-status-added"
+      ]
+    },
+    {
+      "id": "RES-ERROR-STATUS-REMOVED",
+      "title": "Error response removed",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A non-2xx status (or `default`) exists only in the base.",
+      "cases": [
+        "response-error-status-changes"
+      ]
+    },
+    {
+      "id": "RES-ERROR-STATUS-ADDED",
+      "title": "Error response added",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A non-2xx status exists only in the head. Clients must already handle unexpected errors.",
+      "cases": [
+        "response-error-status-changes"
+      ]
+    },
+    {
+      "id": "RES-MEDIA-TYPE-REMOVED",
+      "title": "Response media type removed",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "A response media type for a status present in both versions exists only in the base.",
+      "cases": [
+        "response-media-type-removed"
+      ]
+    },
+    {
+      "id": "RES-MEDIA-TYPE-ADDED",
+      "title": "Response media type added",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A response media type exists only in the head.",
+      "cases": [
+        "response-media-type-added"
+      ]
+    },
+    {
+      "id": "RES-HEADER-REMOVED",
+      "title": "Response header removed",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "A response header (case-insensitive) for a status in both versions exists only in the base.",
+      "cases": [
+        "response-header-changes"
+      ]
+    },
+    {
+      "id": "RES-HEADER-ADDED",
+      "title": "Response header added",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A response header exists only in the head.",
+      "cases": [
+        "response-header-changes"
+      ]
+    },
+    {
+      "id": "RES-TYPE-WIDENED",
+      "title": "Response type widened",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "The head may return a type (null excluded) the base never returned (e.g. `integer` → `number`, `string` → `integer`, a typed value → any).",
+      "cases": [
+        "response-type-widened",
+        "response-type-changed"
+      ]
+    },
+    {
+      "id": "RES-TYPE-NARROWED",
+      "title": "Response type narrowed",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "Every type the head returns was already possible in the base. Reported only when not widened.",
+      "cases": [
+        "response-type-narrowed"
+      ]
+    },
+    {
+      "id": "RES-NULLABLE-ADDED",
+      "title": "Response may now be null",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "The head allows null where the base did not.",
+      "cases": [
+        "response-nullable-added",
+        "nullable-3-0"
+      ]
+    },
+    {
+      "id": "RES-NULLABLE-REMOVED",
+      "title": "Response no longer null",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "The base allowed null and the head does not.",
+      "cases": [
+        "response-nullable-removed"
+      ]
+    },
+    {
+      "id": "RES-PROPERTY-REMOVED",
+      "title": "Required response field removed",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "A property that the base marked required exists only in the base (write-only properties are ignored).",
+      "cases": [
+        "response-required-field-removed",
+        "ref-nested-change"
+      ]
+    },
+    {
+      "id": "RES-OPTIONAL-PROPERTY-REMOVED",
+      "title": "Optional response field removed",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "A property that the base marked optional exists only in the base. Clients may read it when present.",
+      "cases": [
+        "response-optional-field-removed"
+      ]
+    },
+    {
+      "id": "RES-PROPERTY-BECAME-OPTIONAL",
+      "title": "Response field may be missing",
+      "context": "response",
+      "severity": "breaking",
+      "trigger": "A property in both is required in the base and optional in the head.",
+      "cases": [
+        "response-field-became-optional"
+      ]
+    },
+    {
+      "id": "RES-PROPERTY-BECAME-REQUIRED",
+      "title": "Response field always present",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A property in both is optional in the base and required in the head.",
+      "cases": [
+        "response-field-became-required"
+      ]
+    },
+    {
+      "id": "RES-PROPERTY-ADDED",
+      "title": "Response field added",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A property exists only in the head. Clients are expected to ignore unknown fields.",
+      "cases": [
+        "response-field-added"
+      ]
+    },
+    {
+      "id": "RES-ENUM-VALUE-ADDED",
+      "title": "Response enum value added",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "The head enum has a value the base enum did not. Exhaustive client switches may not handle it.",
+      "cases": [
+        "response-enum-value-added"
+      ]
+    },
+    {
+      "id": "RES-ENUM-VALUE-REMOVED",
+      "title": "Response enum value removed",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A value of the base enum is missing from the head enum.",
+      "cases": [
+        "response-enum-value-removed"
+      ]
+    },
+    {
+      "id": "RES-ENUM-REMOVED",
+      "title": "Response enum restriction dropped",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "The base restricted the value to an enum (or `const`) and the head does not.",
+      "cases": [
+        "response-enum-removed"
+      ]
+    },
+    {
+      "id": "RES-CONSTRAINT-LOOSENED",
+      "title": "Response constraint loosened",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "maxLength/maximum/maxItems/exclusiveMaximum rose (or disappeared), minLength/minimum/minItems/exclusiveMinimum fell (or disappeared), or pattern/multipleOf changed.",
+      "cases": [
+        "response-constraint-loosened"
+      ]
+    },
+    {
+      "id": "RES-FORMAT-CHANGED",
+      "title": "Response format changed",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "The `format` keyword was added, removed or changed.",
+      "cases": [
+        "format-changed"
+      ]
+    },
+    {
+      "id": "RES-ADDITIONAL-PROPERTIES-ALLOWED",
+      "title": "Response object opened",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "The base set `additionalProperties: false` and the head allows unknown properties.",
+      "cases": [
+        "response-additional-properties-allowed"
+      ]
+    },
+    {
+      "id": "RES-VARIANT-ADDED",
+      "title": "Response variant added",
+      "context": "response",
+      "severity": "potentially_breaking",
+      "trigger": "A oneOf/anyOf alternative exists only in the head; clients may not recognise it.",
+      "cases": [
+        "response-variant-added"
+      ]
+    },
+    {
+      "id": "RES-VARIANT-REMOVED",
+      "title": "Response variant removed",
+      "context": "response",
+      "severity": "non_breaking",
+      "trigger": "A oneOf/anyOf alternative exists only in the base.",
+      "cases": [
+        "response-variant-removed"
+      ]
+    },
+    {
+      "id": "SCHEMA-UNSUPPORTED-CHANGED",
+      "title": "Unsupported schema construct changed",
+      "context": "analysis",
+      "severity": "unknown",
+      "trigger": "At the same schema location, a keyword the engine does not interpret (not, if/then/else, discriminator, patternProperties, prefixItems, contains, propertyNames, dependent*, unevaluated*, $dynamicRef) differs, or an allOf could not be merged and differs.",
+      "cases": [
+        "unsupported-not-changed",
+        "allof-unmergeable-changed"
+      ]
+    },
+    {
+      "id": "OP-UNSUPPORTED-CHANGED",
+      "title": "Unsupported operation construct changed",
+      "context": "analysis",
+      "severity": "unknown",
+      "trigger": "Callbacks of an operation, or the top-level webhooks, differ between the versions.",
+      "cases": [
+        "callbacks-changed"
+      ]
+    },
+    {
+      "id": "ANALYSIS-LIMIT-EXCEEDED",
+      "title": "Comparison too large",
+      "context": "analysis",
+      "severity": "unknown",
+      "trigger": "Comparing the two versions needed more than the configured number of schema comparisons.",
+      "cases": [
+        "analysis-limit"
+      ]
+    }
+  ]
+}
