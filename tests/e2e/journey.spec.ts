@@ -58,7 +58,7 @@ test("contract journey: org → teams → services → versions → dependencies
 
   await test.step("4. upload 1.0.0 of orders-api and publish it as the first baseline", async () => {
     await nav(owner, "APIs");
-    await owner.getByRole("link", { name: "orders-api" }).click();
+    await owner.getByTestId("api-list").getByRole("link", { name: "orders-api", exact: true }).click();
     await owner.getByRole("button", { name: "Upload version" }).click();
     await dialog(owner)
       .getByLabel(/Version label/)
@@ -77,7 +77,7 @@ test("contract journey: org → teams → services → versions → dependencies
 
   await test.step("5. checkout declares the two operations it calls; storefront depends on all of checkout-api", async () => {
     await nav(owner, "Services");
-    await owner.getByRole("link", { name: "checkout", exact: true }).click();
+    await owner.getByTestId("service-list").getByRole("link", { name: "checkout", exact: true }).click();
     await owner.getByRole("button", { name: "Declare dependency" }).click();
     await dialog(owner).getByLabel("API this service calls").selectOption({ label: "orders/orders-api" });
     await dialog(owner).getByLabel("Only these operations").check();
@@ -88,7 +88,7 @@ test("contract journey: org → teams → services → versions → dependencies
     await expect(owner.getByTestId("consumes").locator("tbody tr")).toHaveCount(2);
 
     await nav(owner, "Services");
-    await owner.getByRole("link", { name: "storefront", exact: true }).click();
+    await owner.getByTestId("service-list").getByRole("link", { name: "storefront", exact: true }).click();
     await owner.getByRole("button", { name: "Declare dependency" }).click();
     await dialog(owner).getByLabel("API this service calls").selectOption({ label: "checkout/checkout-api" });
     await expect(dialog(owner)).toContainText("only a whole-API dependency");
@@ -127,7 +127,7 @@ test("contract journey: org → teams → services → versions → dependencies
 
   await test.step("9. publishing the breaking change as 1.1.0 needs an owner's reason, which is audited", async () => {
     await nav(owner, "APIs");
-    await owner.getByRole("link", { name: "orders-api" }).click();
+    await owner.getByTestId("api-list").getByRole("link", { name: "orders-api", exact: true }).click();
     await owner.getByRole("button", { name: "Upload version" }).click();
     await dialog(owner)
       .getByLabel(/Version label/)
@@ -154,7 +154,7 @@ test("contract journey: org → teams → services → versions → dependencies
 
   await test.step("10. compare any two versions on the API page", async () => {
     await nav(owner, "APIs");
-    await owner.getByRole("link", { name: "orders-api" }).click();
+    await owner.getByTestId("api-list").getByRole("link", { name: "orders-api", exact: true }).click();
     await owner.getByTestId("compare").getByLabel("Base (old)").selectOption({ label: "1.0.0 (published)" });
     await owner.getByTestId("compare").getByLabel("Head (new)").selectOption({ label: "1.1.0 (published)" });
     await owner.getByTestId("compare").getByRole("button", { name: "Compare" }).click();
@@ -164,7 +164,7 @@ test("contract journey: org → teams → services → versions → dependencies
   let secret = "";
   await test.step("11. a CI token checks a candidate without a person; its secret is shown once", async () => {
     await nav(owner, "Services");
-    await owner.getByRole("link", { name: "orders", exact: true }).click();
+    await owner.getByTestId("service-list").getByRole("link", { name: "orders", exact: true }).click();
     await owner.getByTestId("tokens").getByRole("button", { name: "New token" }).click();
     await dialog(owner).getByLabel(/^Name/).fill("orders pipeline");
     await dialog(owner).getByRole("button", { name: "Create token" }).click();
@@ -200,7 +200,7 @@ test("contract journey: org → teams → services → versions → dependencies
 
   await test.step("12. a manifest replaces checkout's declared dependencies as a whole", async () => {
     await nav(owner, "Services");
-    await owner.getByRole("link", { name: "checkout", exact: true }).click();
+    await owner.getByTestId("service-list").getByRole("link", { name: "checkout", exact: true }).click();
     await owner.getByRole("button", { name: "Edit manifest" }).click();
     await dialog(owner)
       .getByLabel("Manifest JSON")
@@ -253,12 +253,12 @@ test("contract journey: org → teams → services → versions → dependencies
       0,
     );
     await nav(viewer, "APIs");
-    await viewer.getByRole("link", { name: "orders-api" }).click();
+    await viewer.getByTestId("api-list").getByRole("link", { name: "orders-api", exact: true }).click();
     await expect(viewer.getByTestId("versions")).toContainText("1.1.0");
     await expect(viewer.getByRole("button", { name: "Upload version" })).toHaveCount(0);
     await expect(viewer.getByRole("button", { name: "Publish" })).toHaveCount(0);
     await nav(viewer, "Services");
-    await viewer.getByRole("link", { name: "orders", exact: true }).click();
+    await viewer.getByTestId("service-list").getByRole("link", { name: "orders", exact: true }).click();
     await expect(viewer.getByTestId("read-only")).toBeVisible();
     await expect(viewer.getByTestId("tokens")).toHaveCount(0);
     await nav(viewer, "Run a check");

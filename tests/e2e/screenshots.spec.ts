@@ -26,7 +26,7 @@ test("capture the demo organization", async ({ page }) => {
   await nav(page, "Services");
   await expect(page.getByTestId("service-list")).toContainText("checkout-bff");
   await shot("02-services");
-  await page.getByRole("link", { name: "checkout-bff", exact: true }).click();
+  await page.getByTestId("service-list").getByRole("link", { name: "checkout-bff", exact: true }).click();
   await expect(page.getByTestId("consumes")).toContainText("orders-api");
   await shot("03-service", true);
 
